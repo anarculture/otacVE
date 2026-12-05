@@ -1,0 +1,14 @@
+# generado por publicar.sh
+publico/
+# artefactos pesados de diseño y material crudo de la cliente
+.impeccable/
+fuentes/
+*.pdf
+.claude/
+# repo público: material interno y de la cliente se queda local
+docs/*
+!docs/agents/
+*.docx
+*.xlsx
+.scratch/
+PRODUCT.md

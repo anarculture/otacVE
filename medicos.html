@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médicos y terapeutas | Centro OTAC</title>
+<meta name="description" content="Si eres médico, terapeuta o profesional de la salud y compartes nuestra visión de sanación integral, te invitamos a formar parte de nuestro equipo.">
+<!-- noindex: se quita al publicar -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14181B">
+<link rel="icon" href="assets/img/icono.png" type="image/png">
+<link rel="preload" href="assets/fonts/stix-two-text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div>
+    <a class="marca" href="index.html" aria-label="Centro de Sanación OTAC Venezuela, inicio">
+      <img src="assets/img/logo.webp" width="176" height="176" alt="">
+      <span class="largo">Centro de Sanación OTAC Venezuela</span><span class="corto" aria-hidden="true">Centro OTAC</span>
+    </a>
+    <button class="abrir" type="button" popovertarget="menu">Menú</button>
+    <nav aria-label="Principal">
+    <ul class="menu" id="menu" popover>
+      <li><a href="index.html#centro">El centro</a></li>
+      <li><a href="index.html#programas">Programas</a></li>
+      <li><a href="index.html#medicinas">Medicinas</a></li>
+      <li><a href="index.html#seguridad">Seguridad</a></li>
+      <li><a href="index.html#preguntas">Preguntas</a></li>
+    </ul>
+    </nav>
+    <a class="boton segundo" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener" aria-label="Solicitar una valoración"><span class="largo">Solicitar una valoración</span><span class="corto" aria-hidden="true">Valoración</span></a>
+  </div>
+</header>
+<main id="contenido" class="interior crema">
+  <div class="marco">
+    <p class="miga"><a href="index.html">Inicio</a> / Médicos y terapeutas</p>
+    <div class="pila">
+      <h1>Postúlate como profesional de la salud</h1>
+      <p>Si eres médico, terapeuta o profesional de la salud y compartes nuestra visión de sanación integral, te invitamos a formar parte de nuestro equipo.</p>
+    </div>
+    <form class="formulario" action="https://wa.me/584143257267" method="get" target="_blank" data-asunto="Postulación de profesional de la salud">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="given-name" required data-error="Escribe tu nombre." aria-describedby="nombre-error">
+      <p class="error" id="nombre-error"></p>
+    </div>
+    <div class="campo">
+      <label for="apellido">Apellido</label>
+      <input id="apellido" name="apellido" type="text" autocomplete="family-name" required data-error="Escribe tu apellido." aria-describedby="apellido-error">
+      <p class="error" id="apellido-error"></p>
+    </div>
+    <div class="campo">
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" data-error="Escribe el correo completo, como nombre@correo.com." aria-describedby="correo-error">
+      <p class="error" id="correo-error"></p>
+    </div>
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" name="telefono" type="tel" autocomplete="tel" required pattern="[0-9+\(\) \-]{10,20}" data-error="Escribe el teléfono completo, con su código, como 0414-1234567." aria-describedby="telefono-error">
+      <p class="error" id="telefono-error"></p>
+    </div>
+    <div class="campo">
+      <label for="texto">Tu profesión y cómo te gustaría sumarte</label>
+      <textarea id="texto" name="text" required data-error="Cuéntanos tu profesión y cómo te gustaría sumarte." aria-describedby="texto-error"></textarea>
+      <p class="error" id="texto-error"></p>
+    </div>
+    <div>
+      <button class="boton" type="submit">Enviar por WhatsApp</button>
+      <p class="nota-boton" style="margin-top: var(--e3)">Este sitio no guarda lo que escribes: va en tu mensaje de WhatsApp. <a href="privacidad.html">Privacidad</a></p>
+    </div>
+    <p class="estado" role="status"></p>
+    <p class="nota-boton">¿No usas WhatsApp? Escríbenos a <a href="mailto:elparaisodelreconocer@gmail.com">elparaisodelreconocer@gmail.com</a>.</p>
+    </form>
+  </div>
+</main>
+<footer class="pie piedra">
+  <div class="marco">
+    <p>Sanar es ser creativo. Centro de Sanación OTAC Venezuela.</p>
+    <a href="index.html#contacto">Contacto</a>
+    <a href="voluntariado.html">Voluntariado</a>
+    <a href="medicos.html">Médicos y terapeutas</a>
+    <a href="privacidad.html">Privacidad</a>
+  </div>
+</footer>
+</body>
+</html>

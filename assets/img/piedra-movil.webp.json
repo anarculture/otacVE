@@ -1,0 +1,4 @@
+{
+  "prompt": "Origen: fotografía del petroglifo de Montalbán, lámina 9 de la presentación «Independencia» entregada por OTAC (PDF, agosto 2024), 1148x540. Retoque: pajas secas quitadas (fuentes/pdf/limpia.py), ampliada x4 con Real-ESRGAN x4plus en local (sr.py) y mezclada a medias con una ampliación simple, recorte y revelado a la paleta del comp, con todo lo que no es piedra llevado a penumbra (revela.py). La talla no se redibujó. Se reemplaza por la foto original de OTAC cuando llegue.\n",
+  "createdAt": "2026-11-25T20:28:13.424Z"
+}
