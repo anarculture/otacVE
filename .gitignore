@@ -12,3 +12,7 @@ docs/*
 *.xlsx
 .scratch/
 PRODUCT.md
+# arnés de pruebas (npm test)
+node_modules/
+capturas/
+.pw/
