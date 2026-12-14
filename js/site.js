@@ -46,8 +46,120 @@ function activarFormulario(form) {
   });
 }
 
+const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// cada scroll pide a lo sumo un cálculo por cuadro
+function alDesplazar(calcular) {
+  let pendiente = false;
+  const pedir = () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; calcular(); });
+  };
+  calcular();
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+}
+
+// sin JavaScript la barra queda opaca; aquí se vuelve transparente mientras la portada está detrás
+function activarBarra() {
+  const barra = document.querySelector(".barra");
+  const sobre = document.querySelector(".portada + .sobre");
+  if (!barra || !sobre) return;
+  // la portada puede quedarse fija (sticky): lo que cuenta es si el contenido ya llegó a la barra
+  alDesplazar(() => barra.classList.toggle("transparente", sobre.getBoundingClientRect().top > barra.offsetHeight));
+}
+
+function activarLinea(linea) {
+  if (quieto()) return;
+  // mismo quiebre que el CSS: desde 60rem los pasos van en fila y el trazo es horizontal
+  const enFila = matchMedia("(min-width: 60rem)");
+  alDesplazar(() => {
+    const r = linea.getBoundingClientRect();
+    // el trazo se llena con una línea de lectura al 60 % de la pantalla: en fila, mientras los números
+    // suben del 60 al 20 % y siguen a la vista; en columna, mientras la línea de lectura recorre los pasos
+    const recorrido = enFila.matches ? innerHeight * 0.4 : r.height;
+    const avance = (innerHeight * 0.6 - r.top) / recorrido;
+    linea.style.setProperty("--avance", Math.min(1, Math.max(0, avance)).toFixed(3));
+  });
+}
+
+const INTERVALO = 9000;
+
+function activarCarrusel(carrusel) {
+  const pista = carrusel.querySelector(".articulos");
+  const citas = [...pista.children];
+  const controles = carrusel.querySelector(".carrusel-controles");
+  const pausa = controles.querySelector("[data-pausa]");
+  const cuenta = controles.querySelector(".carrusel-cuenta");
+  let actual = 0;
+  let reloj = null;
+  let detenido = quieto(); // con movimiento reducido no avanza solo
+  let encima = false;
+  let dentro = false;
+
+  citas.forEach((c, i) => {
+    c.setAttribute("role", "group");
+    c.setAttribute("aria-roledescription", "cita");
+    c.setAttribute("aria-label", `${i + 1} de ${citas.length}`);
+  });
+  pista.tabIndex = 0;
+  carrusel.classList.add("activo");
+  controles.hidden = false;
+  if (quieto()) pausa.hidden = true;
+
+  const mostrar = (n, paso) => {
+    actual = (n + citas.length) % citas.length;
+    citas.forEach((c, i) => {
+      c.classList.toggle("actual", i === actual);
+      c.style.setProperty("--desde", (i === actual ? paso : -paso) * 1.5 + "rem");
+    });
+    cuenta.textContent = `${actual + 1} / ${citas.length}`;
+  };
+  const girando = () => !detenido && !encima && !dentro && !document.hidden;
+  const programar = () => {
+    clearInterval(reloj);
+    reloj = girando() ? setInterval(() => mostrar(actual + 1, 1), INTERVALO) : null;
+    // los lectores de pantalla anuncian la cita solo cuando la persona la cambia
+    pista.setAttribute("aria-live", reloj ? "off" : "polite");
+    pausa.textContent = detenido ? "Reanudar" : "Pausar";
+  };
+  const mover = (paso) => { mostrar(actual + paso, paso); programar(); };
+
+  controles.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b === pausa) { detenido = !detenido; programar(); }
+    else mover(Number(b.dataset.paso));
+  });
+  carrusel.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); mover(e.key === "ArrowRight" ? 1 : -1); }
+  });
+  carrusel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { encima = true; programar(); } });
+  carrusel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { encima = false; programar(); } });
+  carrusel.addEventListener("focusin", () => { dentro = true; programar(); });
+  carrusel.addEventListener("focusout", (e) => { if (!carrusel.contains(e.relatedTarget)) { dentro = false; programar(); } });
+  document.addEventListener("visibilitychange", programar);
+
+  let inicio = null;
+  pista.addEventListener("pointerdown", (e) => { inicio = { x: e.clientX, y: e.clientY }; });
+  pista.addEventListener("pointerup", (e) => {
+    if (!inicio) return;
+    const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
+    inicio = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) mover(dx < 0 ? 1 : -1);
+  });
+  pista.addEventListener("pointercancel", () => { inicio = null; });
+
+  mostrar(0, 1);
+  programar();
+}
+
 if (typeof module !== "undefined") module.exports = { mensaje };
 else {
   activarMenu();
+  activarBarra();
+  document.querySelectorAll(".linea").forEach(activarLinea);
+  document.querySelectorAll(".carrusel").forEach(activarCarrusel);
   document.querySelectorAll("form.formulario").forEach(activarFormulario);
 }
