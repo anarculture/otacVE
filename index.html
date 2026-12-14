@@ -34,10 +34,10 @@
     <nav aria-label="Principal">
     <ul class="menu" id="menu" popover>
       <li><a href="#centro">El centro</a></li>
-      <li><a href="#programas">Programas</a></li>
+      <li><a href="#programas">PISBI</a></li>
       <li><a href="#medicinas">Medicinas</a></li>
-      <li><a href="#seguridad">Seguridad</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
     </ul>
     </nav>
     <a class="boton" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener" aria-label="Solicitar una valoración"><span class="largo">Solicitar una valoración</span><span class="corto" aria-hidden="true">Valoración</span></a>
@@ -46,93 +46,94 @@
 <main id="contenido">
 
 <section class="portada piedra">
-  <picture>
-    <source media="(max-width: 59.99rem)" srcset="assets/img/petroglifo-movil.webp" type="image/webp">
-    <source srcset="assets/img/petroglifo-1600.webp 1600w, assets/img/petroglifo-2752.webp 2752w" sizes="100vw" type="image/webp">
-    <img src="assets/img/petroglifo-1600.jpg" width="1600" height="824" alt="Espirales talladas en la piedra de los petroglifos de Montalbán" fetchpriority="high">
-  </picture>
-  <h1 aria-label="La mayor medicina es la vida."><span style="--i:0">La</span> <span style="--i:1">mayor</span> <span style="--i:2">medicina</span> <span style="--i:3">es</span> <em><span style="--i:4">la</span> <span style="--i:5">vida</span></em><span style="--i:5">.</span></h1>
-  <p class="lugar">Centro de sanación · Aguirre, Carabobo</p>
-  <p class="bajada">Centro de medicina tradicional en Carabobo. Programas de salud individualizados, con valoración inicial, tratamiento y seguimiento.</p>
-  <p class="acciones"><a class="boton" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">Solicitar una valoración</a> <span class="nota-boton">Por WhatsApp</span> <a class="enlace" href="#iniciar">Cómo iniciar</a></p>
+  <!-- La media es intercambiable: el video de drone (pendiente de OTAC) entra como <video autoplay muted loop playsinline poster="…"> en lugar de <picture>, sin tocar el layout. -->
+  <div class="portada-media" data-pendiente="video de drone">
+    <picture>
+      <source media="(max-width: 59.99rem) and (orientation: portrait)" srcset="assets/img/portada-movil-720.webp 720w, assets/img/portada-movil-1080.webp 1080w" sizes="150vw" type="image/webp">
+      <img src="assets/img/portada-1920.webp" srcset="assets/img/portada-1280.webp 1280w, assets/img/portada-1920.webp 1920w, assets/img/portada-2560.webp 2560w" sizes="(min-aspect-ratio: 2/1) 100vw, 140vw" width="1920" height="863" alt="La casa de la posada al amanecer, entre palmas y jardín" fetchpriority="high">
+    </picture>
+  </div>
+  <h1 aria-label="No hace falta creer, solo sentir"><span style="--i:0">No</span> <span style="--i:1">hace</span> <span style="--i:2">falta</span> <span style="--i:3">creer,</span> <span style="--i:4">solo</span> <em><span style="--i:5">sentir</span></em></h1>
+  <p class="bajada">Centro de sanación con programas de salud individualizados con valoración inicial, tratamiento y seguimiento</p>
+  <p class="acciones"><a class="boton" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">Solicitar una valoración</a> <a class="boton segundo" href="#iniciar">Cómo iniciar</a></p>
 </section>
 
 <div class="sobre">
-<section class="metodo crema">
-  <div class="tarjeta">
-    <h2>Primero se limpia el cuerpo. Después se trabaja la mente.</h2>
-    <ol class="pasos-cortos">
-      <li><b>1</b> Valoración</li>
-      <li><b>2</b> Plan por escrito</li>
-      <li><b>3</b> Programa en la posada</li>
-      <li><b>4</b> Seguimiento</li>
-    </ol>
-  </div>
-  <div class="marco metodo-texto pila">
-    <p>Cuerpo, emoción, energía y espíritu, en un solo plan.</p>
-    <p>Un malestar que se prolonga termina ocupando la vida entera: se duerme mal, el cuerpo duele, el ánimo no alcanza. Por eso el sueño, la alimentación, el movimiento y los vínculos forman parte del tratamiento.</p>
-  </div>
-</section>
-
 <section class="sangre crema" id="centro">
   <div class="pila">
-    <h2>Un centro de sanación, una posada y una forma de cuidar.</h2>
-    <p class="cita">Nos reconocemos como enlace entre la persona y las medicinas, quienes portan la sabiduría.</p>
+    <h2>Centro de Sanación, Rehabilitación y Posada Holística</h2>
+    <p>Somos un espacio seguro y educativo, un punto de convergencia y desintoxicación donde se aprende sobre este método natural para cuidar tu salud y crecimiento personal. Trascendemos los paradigmas que nos definen, sin dogmas ni estigmas, para que cada persona encuentre su propio equilibrio y construya una vida auténtica, saludable, creativa y exitosa.</p>
+    <p>Creamos los Programas Integrales de Salud y Bienestar (PISBI) basados en medicinas naturales de nuestro continente América (Abya Yala).</p>
   </div>
-  <img src="assets/img/posada-1200.webp" srcset="assets/img/posada-800.webp 800w, assets/img/posada-1200.webp 1200w, assets/img/posada-1800.webp 1800w" sizes="(min-width: 60rem) 58vw, 100vw" width="1200" height="839" loading="lazy" alt="La casa de la posada, con techo de teja y jardín de palmas">
+  <img src="assets/img/posada-1200.webp" srcset="assets/img/posada-800.webp 800w, assets/img/posada-1200.webp 1200w, assets/img/posada-1800.webp 1800w" sizes="(min-width: 60rem) 58vw, 100vw" width="1200" height="840" loading="lazy" alt="La casa de la posada, con techo de teja y jardín de palmas">
 </section>
 
 <section class="seccion arena" id="iniciar">
-  <div class="marco rejilla">
-    <h2 class="c4 fijo">Cómo iniciar</h2>
-    <div class="c8">
-      <ol class="pasos">
-        <li><b aria-hidden="true">1</b><div class="pila"><h3>Valoración</h3><p>Presencial u online. Hablamos de tus antecedentes, tu medicación y sus dosis, cómo duermes y qué buscas. Te explicamos cada medicina, las indicaciones previas y qué sigue.</p></div></li>
-        <li><b aria-hidden="true">2</b><div class="pila"><h3>Plan por escrito</h3><p>Recibes el plan por escrito, con cronograma y presupuesto, antes de agendar tu fecha.</p></div></li>
-        <li><b aria-hidden="true">3</b><div class="pila"><h3>Programa en la posada</h3><p>Tratamientos, alimentación, ejercicio en la naturaleza, arteterapia y acompañamiento psicológico, según tu plan. Las medicinas ancestrales son una opción dentro de él.</p></div></li>
-        <li><b aria-hidden="true">4</b><div class="pila"><h3>Seguimiento e integración</h3><p>Hacemos seguimiento a cada caso cuando vuelves a casa. El acompañamiento de integración es gratuito, también para quien no se atendió con nosotros.</p></div></li>
-      </ol>
-      <p class="acciones"><a class="boton" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">Solicitar una valoración</a> <span class="nota-boton">Por WhatsApp</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="seccion crema" id="programas">
   <div class="marco">
-    <div class="pila">
-      <h2 class="afirmacion">Programas Integrales de Salud y Bienestar</h2>
-      <p>Cada programa trabaja mente, emoción, energía, cuerpo y espíritu a la vez, para cambiar hábitos y estilo de vida. Hay cinco áreas de atención.</p>
-    </div>
-    <div class="filas">
-      <div class="fila"><h3>Salud emocional</h3><p>Estado de ánimo e insomnio. Programa individualizado que trabaja descanso, rutina, alimentación y vínculos.</p></div>
-      <div class="fila"><h3>Salud física</h3><p>Artritis y artrosis. Para otros padecimientos, <a href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">consulta por tu caso</a>: los programas complementan el tratamiento de tu especialista.</p></div>
-      <div class="fila"><h3>Dependencias</h3><div class="pila">
-        <p class="voz">«Tomo una pastilla para dormir y otra para despertarme.»</p>
-        <p class="aviso">No suspendas ningún medicamento por tu cuenta. El retiro es gradual y por indicación médica.</p>
-        <p>Programa Independencia, para la dependencia a fármacos para dormir: internación en la posada, duración referencial de 10 días, con asesoría de médicos generales y psiquiatras. <a href="#equipo">Quién te atiende</a>.</p>
-        <p>Incluye test antidoping, terapia ocupacional, arteterapia, ejercicio en la naturaleza, alimentación especializada y acompañamiento psicológico, en un ambiente de confianza, privado y sin juicios.</p>
-        <p>Alcohol, tabaco y otras sustancias: <a href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">consulta por tu caso</a>. En una emergencia, llama al <a href="tel:911">911</a>.</p>
-      </div></div>
-      <div class="fila"><h3>Crecimiento personal</h3><p>Full day, fin de semana, sagrado femenino y terapias familiares.</p></div>
-      <div class="fila"><h3>Integración</h3><p>Acompañamiento para procesar lo vivido después de un tratamiento. Es gratuito, también si te atendiste en otro lugar.</p></div>
-    </div>
-    <p style="margin-top: var(--e6)"><strong>¿Puedes tener un programa sin medicinas?</strong> Sí. En todos los programas las medicinas son opcionales.</p>
+    <h2>Cómo iniciar</h2>
+    <ol class="linea">
+      <li tabindex="0" style="--i:0"><span class="linea-num" aria-hidden="true">1</span><span class="tramo" aria-hidden="true"></span><h3>Valoración</h3><p>Entrevista presencial u online. Queremos conocerte, platicamos de tu propósito, búsquedas, antecedentes médicos, si consumes medicación y dosis. Te explicamos cada medicina, el proceso, las indicaciones previas. Analizamos tu caso e indicamos qué sigue.</p></li>
+      <li tabindex="0" style="--i:1"><span class="linea-num" aria-hidden="true">2</span><span class="tramo" aria-hidden="true"></span><h3>Plan por escrito</h3><p>Recibes el plan por escrito, con cronograma y presupuesto, antes de agendar tu fecha.</p></li>
+      <li tabindex="0" style="--i:2"><span class="linea-num" aria-hidden="true">3</span><span class="tramo" aria-hidden="true"></span><h3>Programa en la posada</h3><p>Estadía, tratamientos, alimentación, ejercicio en la naturaleza, arteterapia y acompañamiento psicológico, según tu plan.</p></li>
+      <li tabindex="0" style="--i:3"><span class="linea-num" aria-hidden="true">4</span><h3>Seguimiento e integración</h3><p>Hacemos seguimiento a cada caso cuando vuelves a casa. El acompañamiento de integración es gratuito.</p></li>
+    </ol>
     <p class="acciones"><a class="boton" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">Solicitar una valoración</a> <span class="nota-boton">Por WhatsApp</span></p>
   </div>
 </section>
 
-<section class="seccion piedra talla" id="medicinas">
-  <div class="marco">
-    <div class="pila">
-      <h2>Medicinas ancestrales</h2>
-      <p>Cada medicina se indica solo después de la valoración. No son para todas las personas: antes de indicar cualquiera se revisan tus diagnósticos, medicamentos y antecedentes.</p>
+<section class="seccion crema" id="programas">
+  <div class="marco rejilla">
+    <hgroup class="c4 fijo pila">
+      <h2 class="afirmacion">PISBI</h2>
+      <p class="subtitulo">Programas Integrales de Salud y Bienestar</p>
+    </hgroup>
+    <div class="c8 pila">
+      <p>En los PISBI y Retiros de crecimiento personal trabajamos contigo en una desintoxicación profunda (cuerpo físico-psiquis-emoción) con el objetivo de aclarar la mente, alineando el enfoque al tomar decisiones acertadas y mejorar el amor propio, tu relación contigo y con el entorno familiar, laboral y la vida en general.</p>
+      <p>Estos Programas integran los beneficios de:</p>
+      <ul class="componentes">
+        <li>Tratamientos desintoxicantes y regenerativos con medicinas ancestrales nativas americanas.</li>
+        <li>Plan de alimentación saludable acorde a los tratamientos, con todas las comidas y bebidas.</li>
+        <li>Plan diario de ejercicio físico mediante diversas técnicas en paseos a zonas naturales.</li>
+        <li>Estancia en cómodas habitaciones privadas y compartidas.</li>
+        <li>Terapia ocupacional, interacción local y mindfulness.</li>
+        <li>Arteterapia (pintura, escritura, música, cerámica).</li>
+        <li>Sesiones diarias de coaching y acompañamiento.</li>
+        <li>Terapia de convivencia y atención individual.</li>
+        <li>Acompañamiento de integración posterior.</li>
+        <li>Terapias holísticas complementarias.</li>
+      </ul>
     </div>
-    <dl class="medicinas">
-      <div><dt>Otac</dt><dd>Secreción del sapo <i lang="la">Incilius alvarius</i>, originario del desierto de Sonora.</dd></div>
-      <div><dt>Kambó</dt><dd>Secreción de la rana <i lang="la">Phyllomedusa bicolor</i>, aplicada en puntos sobre la piel, de tradición amazónica.</dd></div>
-      <div><dt>Rapé</dt><dd>Preparado en polvo de tabaco y otras plantas, administrado por vía nasal.</dd></div>
-      <div><dt>Ayahuasca (yagé)</dt><dd>Bebida preparada con la liana <i lang="la">Banisteriopsis caapi</i> y otras plantas. Solo en grupos de 10 personas en adelante.</dd></div>
-    </dl>
+  </div>
+</section>
+
+<section class="seccion arena" id="populares">
+  <div class="marco">
+    <h2>Los PISBI más populares</h2>
+    <!-- Cada tarjeta abre WhatsApp mientras no haya página por programa. Imágenes pendientes de OTAC: el espacio .pisbi-imagen queda reservado. -->
+    <ul class="pisbis">
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Insomnio" target="_blank" rel="noopener">Insomnio</a></h3><p>Superación de la dependencia a pastillas para dormir y el síndrome de abstinencia y reeducar el cuerpo para dormir de noche.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Rehabilitaci%C3%B3n%20de%20adicciones" target="_blank" rel="noopener">Rehabilitación de adicciones</a></h3><p>Alcoholismo, tusi, cocaína, ketamina, heroína, crack, metanfetamina, codeína, fármacos opioides en general y otras sustancias.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Prevenci%C3%B3n%20del%20suicidio" target="_blank" rel="noopener">Prevención del suicidio</a></h3><p>Recupera el sentido de vida.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Salud%20articular" target="_blank" rel="noopener">Salud articular</a></h3><p>Artritis, artrosis y dolor crónico.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Problemas%20de%20fertilidad" target="_blank" rel="noopener">Problemas de fertilidad</a></h3><p>Para quienes desean concebir y no lo han logrado.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Depresi%C3%B3n%20cr%C3%B3nica%20y%20agorafobia" target="_blank" rel="noopener">Depresión crónica y agorafobia</a></h3><p>Abordaje profundo para recuperar el bienestar emocional y cambio de hábitos.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Crecimiento%20personal" target="_blank" rel="noopener">Crecimiento personal</a></h3><p>Impulso para la evolución consciente y el desarrollo espiritual.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+      <li class="pisbi"><span class="pisbi-imagen" data-pendiente="imagen del PISBI"></span><h3><a href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20el%20PISBI%20de%20Acompa%C3%B1amiento%20emocional" target="_blank" rel="noopener">Acompañamiento emocional</a></h3><p>Para casos de integración, también para quien no se atendió con nosotros.</p><p class="nota-boton" aria-hidden="true">Por WhatsApp</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccion piedra" id="medicinas" aria-labelledby="medicinas-titulo">
+  <div class="marco">
+    <h2 class="oculto" id="medicinas-titulo">Medicinas ancestrales</h2>
+    <!-- Recortes de la talla del petroglifo como imagen provisional. Fotos y artículos por medicina pendientes de OTAC: mientras tanto cada tesela abre WhatsApp. -->
+    <ul class="mosaico">
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Yag%C3%A9" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-yage.webp" width="600" height="750" loading="lazy" alt=""><span>Yagé</span></a></li>
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Otac" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-otac.webp" width="600" height="750" loading="lazy" alt=""><span>Otac</span></a></li>
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Kamb%C3%B3" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-kambo.webp" width="600" height="750" loading="lazy" alt=""><span>Kambó</span></a></li>
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Rap%C3%A9" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-rape.webp" width="600" height="750" loading="lazy" alt=""><span>Rapé</span></a></li>
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Yopo" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-yopo.webp" width="600" height="750" loading="lazy" alt=""><span>Yopo</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -140,14 +141,33 @@
   <div class="marco rejilla">
     <h2 class="c4 fijo">Lo que revisamos antes de indicar un tratamiento</h2>
     <div class="c8">
-      <p>Una medicina tradicional tiene efectos reales en el cuerpo. Por eso preguntamos por tus diagnósticos, medicamentos, antecedentes de salud física y mental, y tratamientos en curso.</p>
       <ul class="compromisos">
         <li>Ninguna medicina se administra sin valoración previa.</li>
-        <li>Ninguna se comparte con propósito recreacional. Sin excepciones.</li>
-        <li>No prometemos resultados.</li>
-        <li>Nuestros programas no sustituyen ni modifican tu tratamiento médico. No suspendas ningún medicamento por tu cuenta.</li>
+        <li>Ninguna se comparte con propósito recreacional. Sin excepción.</li>
+        <li>La medicina tradicional tiene efectos reales, por eso nos dedicamos durante todo tu proceso.</li>
       </ul>
+      <p class="aviso">Nuestros programas no sustituyen ni modifican tu tratamiento médico. No suspendas ningún medicamento por tu cuenta.</p>
       <p class="emergencia">Este sitio no atiende emergencias. Si tú o alguien cercano está en peligro, llama al <a href="tel:911">911</a> o acude al hospital más cercano.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion piedra" id="derechos" aria-labelledby="derechos-titulo">
+  <div class="marco">
+    <h2 class="afirmacion" id="derechos-titulo">Es un <em>derecho humano</em></h2>
+    <!-- Citas nuevas (Constitución, ley indígena, UNESCO) pendientes de aprobación: solo entran las aprobadas, cada una como otro <figure> igual. -->
+    <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Normas que respaldan el derecho a la salud">
+      <div class="articulos" id="citas">
+        <figure><blockquote><p>«Los Estados Partes en el presente Pacto reconocen el derecho de toda persona al disfrute del más alto nivel posible de salud física y mental.»</p></blockquote><figcaption>Artículo 12, Pacto Internacional de Derechos Económicos, Sociales y Culturales, ONU</figcaption></figure>
+        <figure><blockquote><p>«Toda persona tiene derecho a la libertad de pensamiento, de conciencia y de religión; este derecho incluye la libertad de cambiar de religión o de creencia, así como la libertad de manifestar su religión o su creencia, individual y colectivamente, tanto en público como en privado, por la enseñanza, la práctica, el culto y la observancia.»</p></blockquote><figcaption>Artículo 18, Declaración Universal de los Derechos Humanos, ONU</figcaption></figure>
+        <figure><blockquote><p>«Todo individuo tiene derecho a la libertad de opinión y de expresión; este derecho incluye el de no ser molestado a causa de sus opiniones, el de investigar y recibir informaciones y opiniones, y el de difundirlas, sin limitación de fronteras, por cualquier medio de expresión.»</p></blockquote><figcaption>Artículo 19, Declaración Universal de los Derechos Humanos, ONU</figcaption></figure>
+      </div>
+      <div class="carrusel-controles" hidden>
+        <button class="control" type="button" data-pausa aria-controls="citas">Pausar</button>
+        <button class="control" type="button" data-paso="-1" aria-controls="citas" aria-label="Cita anterior"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
+        <span class="carrusel-cuenta" aria-hidden="true"></span>
+        <button class="control" type="button" data-paso="1" aria-controls="citas" aria-label="Cita siguiente"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -158,10 +178,12 @@
     <div class="c7 pila">
       <h2 class="afirmacion">El entorno también forma parte del programa.</h2>
       <ul class="posada-lista">
-        <li>Recorrido ecocultural. Cosecha agroecológica. Petroglifos de Montalbán. Recorridos de naturaleza.</li>
-        <li>Meditación, yoga, chi kung, masajes, baños de arcilla, fogata y círculos de palabra.</li>
-        <li>Habitación privada o compartida. Todas las comidas, con opción vegana, vegetariana o sin gluten.</li>
-        <li>Huerto orgánico propio, sin pesticidas ni fertilizantes químicos. Arteterapia con clases 1:1.</li>
+        <li>Cómodas habitaciones privadas o compartidas.</li>
+        <li>Todas las comidas, con opción vegana, vegetariana o sin gluten.</li>
+        <li><strong>Contacto con la tierra</strong>: conoce el huerto orgánico, sin pesticidas ni fertilizantes químicos.</li>
+        <li><strong>Recorridos ecoculturales</strong>: conoce los petroglifos de Montalbán, los pozos y los paisajes, artesanía y gastronomía local.</li>
+        <li><strong>Arteterapia</strong>: clases 1:1 de pintura, escritura, cerámica, teatro, música.</li>
+        <li><strong>Terapias complementarias</strong>: meditación, yoga, fisioterapia, chi kung, masajes, baños de arcilla, círculos de palabra.</li>
       </ul>
     </div>
     <figure class="c5"><img src="assets/img/cosecha-700.webp" srcset="assets/img/cosecha-700.webp 700w, assets/img/cosecha-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Cosecha del huerto: racimos de cambur verde, frutos y raíces en una carretilla"></figure>
@@ -180,35 +202,26 @@
   </div>
 </section>
 
-<section class="seccion piedra">
-  <div class="marco">
-    <h2 class="afirmacion">La salud es un <em>derecho humano</em>.</h2>
-    <div class="articulos">
-      <figure><blockquote><p>«Los Estados Partes en el presente Pacto reconocen el derecho de toda persona al disfrute del más alto nivel posible de salud física y mental.»</p></blockquote><figcaption>Artículo 12, Pacto Internacional de Derechos Económicos, Sociales y Culturales, ONU</figcaption></figure>
-      <figure><blockquote><p>«Toda persona tiene derecho a la libertad de pensamiento, de conciencia y de religión; este derecho incluye la libertad de cambiar de religión o de creencia, así como la libertad de manifestar su religión o su creencia, individual y colectivamente, tanto en público como en privado, por la enseñanza, la práctica, el culto y la observancia.»</p></blockquote><figcaption>Artículo 18, Declaración Universal de los Derechos Humanos, ONU</figcaption></figure>
-      <figure><blockquote><p>«Todo individuo tiene derecho a la libertad de opinión y de expresión; este derecho incluye el de no ser molestado a causa de sus opiniones, el de investigar y recibir informaciones y opiniones, y el de difundirlas, sin limitación de fronteras, por cualquier medio de expresión.»</p></blockquote><figcaption>Artículo 19, Declaración Universal de los Derechos Humanos, ONU</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="seccion crema" id="preguntas">
+<section class="seccion arena" id="preguntas">
   <div class="marco rejilla">
     <h2 class="c4 fijo">Preguntas frecuentes</h2>
     <div class="c8 preguntas">
         <details><summary>¿Qué ocurre en la valoración?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>Conversamos sobre tu condición física, emocional, mental y energética, tus búsquedas y tus dudas.</p></details>
-        <details><summary>¿Puedo tener un programa sin medicinas?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>Sí. En todos los programas las medicinas son opcionales.</p></details>
-        <details><summary>¿Cuánto cuesta un programa?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>Depende de tu plan. El presupuesto va en el plan por escrito, que recibes antes de agendar tu fecha.</p></details>
-        <details><summary>¿Es una religión?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>No. No propiciamos la religiosidad de las medicinas.</p></details>
+        <details><summary>¿Puedo tener un programa sin medicinas?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>Sí, tenemos programas sin medicinas. A consultar según el caso.</p></details>
+        <details><summary>¿Cuánto cuesta un programa?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>Depende de tu plan. El presupuesto va en el plan por escrito, que recibes antes de agendar tu fecha. Solo presupuestamos después de la entrevista de valoración: si bien son programas establecidos, cada caso es único y se atiende de forma personalizada.</p></details>
+        <details><summary>¿Es una religión?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>No. No propiciamos la religiosidad de las medicinas, tampoco hay gurús ni dogmas.</p></details>
+        <details><summary>¿Hay que internarse para recibir los tratamientos?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>No necesariamente. Hay casos que pueden atenderse en otros lugares siempre que la persona y el espacio cuenten con las condiciones adecuadas. Asimismo, hay PISBI que son estrictamente con internación, como Insomnio, Rehabilitación y Depresión.</p></details>
+        <details><summary>¿Todas las medicinas se dan de forma individual?<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><p>No. El Yagé y el Yopo solo se dan en grupos de 10 personas en adelante.</p></details>
     </div>
   </div>
 </section>
 
-<section class="seccion arena">
+<section class="seccion crema" id="forma-parte">
   <div class="marco rejilla">
     <h2 class="c12">Forma parte del equipo</h2>
     <div class="c7 pila">
-      <h3>Médicos y terapeutas</h3>
-      <p>Si eres médico, terapeuta o profesional de la salud y compartes nuestra visión de sanación integral, te invitamos a formar parte de nuestro equipo.</p>
+      <h3>Médicos, psicólogos, terapeutas, abogados</h3>
+      <p>Si eres profesional de la salud, médico tradicional, terapeuta, abogado y practicas o te interesa aprender más sobre las medicinas nativas americanas, te invitamos a formar parte del equipo.</p>
       <p><a class="boton segundo" href="medicos.html">Postularme como profesional de la salud</a></p>
     </div>
     <div class="c5 pila">
@@ -223,13 +236,20 @@
   <div class="marco">
     <div class="pila">
       <h2 class="afirmacion">Empieza por una <em>valoración</em>.</h2>
-      <p>Escríbenos por WhatsApp y acordamos tu valoración, presencial u online. Tu historia de salud la conversamos ahí; no hace falta escribirla en el primer mensaje. Un ambiente de confianza, privado y sin juicios.</p>
+      <p>Escríbenos por WhatsApp para agendar tu valoración presencial u online. Un ambiente de confianza, privado y sin juicios.</p>
     </div>
     <p class="acciones"><a class="boton" href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener">Solicitar una valoración</a> <span class="nota-boton">Por WhatsApp</span></p>
     <div class="contacto">
-      <p>Dónde estamos:<br>Aguirre centro, municipio Montalbán, valles altos del estado Carabobo.</p>
-      <p>¿No usas WhatsApp? Llámanos o escríbenos:<br><a href="tel:+584143257267">+58 414-3257267</a><br><a href="tel:+584123537777">+58 412-3537777</a><br><a href="mailto:elparaisodelreconocer@gmail.com">elparaisodelreconocer@gmail.com</a></p>
-      <p>En redes:<br><a href="https://www.instagram.com/centrootacve/" target="_blank" rel="noopener">Instagram @CentroOtacVE</a><br>Facebook: Centro Otac Venezuela</p>
+      <div><p class="rotulo">Dónde estamos</p><p>Aguirre, callejón El Caribe, municipio Montalbán, valles altos del estado Carabobo</p></div>
+      <div><p class="rotulo">¿No usas WhatsApp? Llámanos o escríbenos</p><p><a href="tel:+584143257267">+58 414-3257267</a><br><a href="tel:+584123537777">+58 412-3537777</a><br><a href="mailto:elparaisodelreconocer@gmail.com">elparaisodelreconocer@gmail.com</a></p></div>
+      <div><p class="rotulo">En redes</p>
+        <ul class="redes">
+          <li><a href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4.2 19.8l1.1-4A8.6 8.6 0 1 1 8.4 19z"/><path d="M9 8.4c.3-.6.6-.7.9-.7h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.7.9-.7.4-1.9.5-3.6-.4-1.5-.8-2.7-2-3.5-3.5-.8-1.6-.7-2.8-.3-3.4z" fill="currentColor" stroke="none"/></svg>WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/centrootacve/" target="_blank" rel="noopener"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram @CentroOtacVE</a></li>
+          <!-- Enlace de Facebook pendiente: OTAC aún no confirma la dirección de la página. -->
+          <li data-pendiente="dirección de Facebook">Facebook: Centro Otac Venezuela</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
