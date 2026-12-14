@@ -188,7 +188,8 @@ a:hover { text-decoration-thickness: 2px; }
 .articulos figcaption { margin-top: var(--e3); color: var(--texto-2); font-size: 1rem; line-height: 1.4; }
 .carrusel.activo .articulos { grid-template-areas: "cita"; touch-action: pan-y; }
 .carrusel.activo .articulos:focus-visible { outline-offset: 8px; }
-.carrusel.activo figure { grid-area: cita; transition: opacity 0.5s var(--curva), transform 0.5s var(--curva), visibility 0s; }
+/* la pista mide lo que la cita más larga: las cortas se apoyan abajo, junto a los controles, y nada salta al cambiar */
+.carrusel.activo figure { grid-area: cita; align-self: end; transition: opacity 0.5s var(--curva), transform 0.5s var(--curva), visibility 0s; }
 /* la cita que sale se oculta del todo (visibility) cuando termina de desvanecerse, para que no se lea ni reciba foco */
 .carrusel.activo figure:not(.actual) { visibility: hidden; opacity: 0; transform: translateX(var(--desde, 1.5rem)); transition-delay: 0s, 0s, 0.5s; }
 .carrusel-controles { display: flex; align-items: center; gap: var(--e2); margin-top: var(--e6); }
