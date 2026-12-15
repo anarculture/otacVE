@@ -1,0 +1,10 @@
+{
+  "name": "otacve",
+  "private": true,
+  "scripts": {
+    "test": "node js/site.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
