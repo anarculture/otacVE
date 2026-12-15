@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => { await page.goto("/"); });
 // #14 y #10: el orden de la spec, leído por los títulos de cada sección
 test("las secciones siguen el orden de la spec", async ({ page }) => {
   await expect(page.locator("main h2")).toHaveText([
-    "Centro de Sanación, Rehabilitación y Posada Holística",
+    "Centro de Sanación y Rehabilitación Holística",
     "Cómo iniciar",
     "PISBI",
     "Los PISBI más populares",
@@ -24,16 +24,28 @@ test("las secciones siguen el orden de la spec", async ({ page }) => {
   ]);
 });
 
+// pedido del 14-dic-2026: ningún texto del sitio dice «posada», tampoco los que solo oye un lector de pantalla
+test("ninguna página del sitio dice «posada»", async ({ page }) => {
+  for (const ruta of ["/", "/medicos.html", "/voluntariado.html", "/privacidad.html", "/404.html"]) {
+    await page.goto(ruta);
+    const textos = await page.evaluate(() => [
+      document.documentElement.textContent,
+      ...[...document.querySelectorAll("[alt], [aria-label], [title], [placeholder], meta[content]")]
+        .flatMap((e) => ["alt", "aria-label", "title", "placeholder", "content"].map((a) => e.getAttribute(a))),
+    ].join("\n"));
+    expect(textos, ruta).not.toMatch(/posada/i);
+  }
+});
+
 // #4
 test("El centro lleva el título y los dos párrafos de la clienta", async ({ page }) => {
   const centro = page.locator("#centro");
-  await expect(centro.getByRole("heading", { level: 2 })).toHaveText("Centro de Sanación, Rehabilitación y Posada Holística");
+  await expect(centro.getByRole("heading", { level: 2 })).toHaveText("Centro de Sanación y Rehabilitación Holística");
   await expect(centro.locator("p")).toHaveText([
     "Somos un espacio seguro y educativo, un punto de convergencia y desintoxicación donde se aprende sobre este método natural para cuidar tu salud y crecimiento personal. Trascendemos los paradigmas que nos definen, sin dogmas ni estigmas, para que cada persona encuentre su propio equilibrio y construya una vida auténtica, saludable, creativa y exitosa.",
     "Creamos los Programas Integrales de Salud y Bienestar (PISBI) basados en medicinas naturales de nuestro continente América (Abya Yala).",
   ]);
   await expect(page.getByText("Nos reconocemos como enlace")).toHaveCount(0);
-  await expect(page.getByText("Un centro de sanación, una posada y una forma de cuidar.")).toHaveCount(0);
 });
 
 // #6
@@ -155,7 +167,7 @@ test("Preguntas frecuentes: respuestas nuevas y dos preguntas más que abren y c
 
 // #10
 test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y conserva sus fotos", async ({ page }) => {
-  const s = page.locator("#posada");
+  const s = page.locator("#entorno");
   await expect(s.getByRole("listitem")).toHaveText([
     "Cómodas habitaciones privadas o compartidas.",
     "Todas las comidas, con opción vegana, vegetariana o sin gluten.",
