@@ -4,7 +4,7 @@ const { test, expect } = require("@playwright/test");
 const PASOS = [
   ["Valoración", "Entrevista presencial u online. Queremos conocerte, platicamos de tu propósito, búsquedas, antecedentes médicos, si consumes medicación y dosis. Te explicamos cada medicina, el proceso, las indicaciones previas. Analizamos tu caso e indicamos qué sigue."],
   ["Plan por escrito", "Recibes el plan por escrito, con cronograma y presupuesto, antes de agendar tu fecha."],
-  ["Programa en la posada", "Estadía, tratamientos, alimentación, ejercicio en la naturaleza, arteterapia y acompañamiento psicológico, según tu plan."],
+  ["Programa en el centro", "Estadía, tratamientos, alimentación, ejercicio en la naturaleza, arteterapia y acompañamiento psicológico, según tu plan."],
   ["Seguimiento e integración", "Hacemos seguimiento a cada caso cuando vuelves a casa. El acompañamiento de integración es gratuito."],
 ];
 
