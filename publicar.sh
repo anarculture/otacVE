@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 rm -rf publico
 mkdir -p publico/js publico/assets
-cp ./*.html publico/
+cp ./*.html CNAME publico/
 cp -r css publico/
 cp js/site.js publico/js/
 cp -r assets/fonts assets/img publico/assets/

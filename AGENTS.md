@@ -4,7 +4,8 @@ Landing estático (HTML + CSS + JS sin build) del Centro de Sanación OTAC Venez
 
 - Producto, público y tono: `PRODUCT.md`. Sistema visual: `DESIGN.md`.
 - Español neutro latinoamericano, "tú". Nunca voseo.
-- `publicar.sh` arma `publico/`; no publicar ni tocar `publico/` sin orden explícita.
+- Todo lo que llega a `main` se publica solo en https://otacsana.me (`.github/workflows/pages.yml`, que corre `publicar.sh`).
+- En local, no publicar ni tocar `publico/` sin orden explícita.
 
 ## Agent skills
 
