@@ -1,11 +1,11 @@
-// #5: Cómo iniciar como línea de tiempo de 4 pasos
+// #5: Cómo iniciar como línea de tiempo de 4 pasos, con los títulos y textos de la lista de la clienta del 16-dic-2026
 const { test, expect } = require("@playwright/test");
 
 const PASOS = [
-  ["Valoración", "Entrevista presencial u online. Queremos conocerte, platicamos de tu propósito, búsquedas, antecedentes médicos, si consumes medicación y dosis. Te explicamos cada medicina, el proceso, las indicaciones previas. Analizamos tu caso e indicamos qué sigue."],
-  ["Plan por escrito", "Recibes el plan por escrito, con cronograma y presupuesto, antes de agendar tu fecha."],
-  ["Programa en el centro", "Estadía, tratamientos, alimentación, ejercicio en la naturaleza, arteterapia y acompañamiento psicológico, según tu plan."],
-  ["Seguimiento e integración", "Hacemos seguimiento a cada caso cuando vuelves a casa. El acompañamiento de integración es gratuito."],
+  ["Consulta y valoración", "Entrevista presencial u online. Queremos conocerte, platicamos de tu propósito, búsquedas, antecedentes médicos, si consumes medicación y dosis. Te explicamos cada medicina, el proceso, las indicaciones previas. Analizamos tu caso e indicamos qué sigue."],
+  ["Presentación del Programa", "Recibes el plan por escrito, con cronograma y presupuesto, para agendar tu fecha."],
+  ["Programa en la Vivencia", "Estadía, tratamientos, alimentación, ejercicio en la naturaleza, arteterapia y acompañamiento psicológico, según tu plan."],
+  ["Acompañamiento de integración posterior", "Hacemos seguimiento a cada caso cuando vuelve a casa."],
 ];
 
 const pasos = (page) => page.locator("#iniciar").getByRole("listitem");
@@ -25,6 +25,13 @@ test("los textos de los 4 pasos son los del brief", async ({ page }) => {
   }
   await expect(page.getByText("Las medicinas ancestrales son una opción dentro de él")).toHaveCount(0);
   await expect(page.locator("#iniciar").getByText("también para quien no se atendió con nosotros")).toHaveCount(0);
+});
+
+test("el botón lleva todo el llamado, «Solicitar una valoración por WhatsApp», sin nota al lado", async ({ page }) => {
+  await page.goto("/");
+  const acciones = page.locator("#iniciar .acciones");
+  await expect(acciones).toHaveText("Solicitar una valoración por WhatsApp");
+  await expect(acciones.getByRole("link")).toHaveText("Solicitar una valoración por WhatsApp");
 });
 
 test("a 1280 px los pasos van en fila y a 360 px en columna", async ({ page }) => {
