@@ -6,7 +6,7 @@ Lenguaje del sitio del Centro de Sanación OTAC Venezuela: lo que ofrece el cent
 
 **Valoración**:
 Primera entrevista, presencial u online, en la que se conoce a la persona, sus antecedentes médicos y su medicación. Es requisito previo a cualquier **Medicina ancestral**.
-_Avoid_: Consulta, evaluación, cita previa
+_Avoid_: Evaluación, cita previa. «Consulta» solo aparece junto al término, en el título del primer paso de Cómo iniciar: «Consulta y valoración».
 
 **PISBI**:
 Programa Integral de Salud y Bienestar: un programa establecido para un padecimiento o búsqueda concreta (p. ej. Insomnio), que se personaliza tras la **Valoración**.
@@ -17,7 +17,7 @@ Formato corto (full day o fin de semana) del **PISBI** de Crecimiento personal. 
 _Avoid_: Ceremonia, taller
 
 **Integración**:
-Acompañamiento posterior a un tratamiento, gratuito, abierto también a quien no se atendió en el centro. "Acompañamiento emocional" es solo el título de su tarjeta entre los **PISBI**.
+Acompañamiento posterior a un tratamiento, abierto también a quien no se atendió en el centro. El sitio no dice si tiene costo. "Acompañamiento emocional" es solo el título de su tarjeta entre los **PISBI**.
 _Avoid_: Seguimiento emocional, post-ceremonia
 
 **Plan por escrito**:
@@ -27,7 +27,7 @@ _Avoid_: Presupuesto, propuesta
 ## Medicinas
 
 **Medicina ancestral**:
-Sustancia de tradición nativa americana que el centro administra solo tras la **Valoración**: Yagé, Otac, Kambó, Rapé y Yopo.
+Sustancia de tradición nativa americana que el centro administra solo tras la **Valoración**: Yagé, Otac, Kambó, Rapé y Yopo. En el sitio, Otac se muestra como «Otac (bufo)» y Yopo como «Ñuá (Yopo)».
 _Avoid_: Droga, psicodélico, planta sagrada
 
 **Yagé**:

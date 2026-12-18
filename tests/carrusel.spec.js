@@ -1,4 +1,4 @@
-// #9: carrusel «Es un derecho humano»
+// #9: carrusel «Es derecho humano» (título de la lista de la clienta del 16-dic-2026)
 const { test, expect } = require("@playwright/test");
 
 const carrusel = (page) => page.getByRole("region", { name: "Normas que respaldan el derecho a la salud" });
@@ -22,9 +22,9 @@ const CITAS = [
   ["«La defensa de la diversidad cultural es un imperativo ético, inseparable del respeto de la dignidad de la persona humana. Ella supone el compromiso de respetar los derechos humanos y las libertades fundamentales, en particular los derechos de las personas que pertenecen a minorías y los de los pueblos indígenas.»", "Artículo 4, Declaración Universal de la UNESCO sobre la Diversidad Cultural"],
 ];
 
-test("el título es «Es un derecho humano» y lleva las 7 citas aprobadas, cada una con su pie", async ({ page }) => {
+test("el título es «Es derecho humano» y lleva las 7 citas aprobadas, cada una con su pie", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#derechos").getByRole("heading", { level: 2 })).toHaveText("Es un derecho humano");
+  await expect(page.locator("#derechos").getByRole("heading", { level: 2 })).toHaveText("Es derecho humano");
   await expect(carrusel(page).locator("blockquote")).toHaveText(CITAS.map(([texto]) => texto));
   await expect(carrusel(page).locator("figcaption")).toHaveText(CITAS.map(([, pie]) => pie));
 });
