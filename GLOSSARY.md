@@ -27,7 +27,7 @@ _Avoid_: Presupuesto, propuesta
 ## Medicinas
 
 **Medicina ancestral**:
-Sustancia de tradición nativa americana que el centro administra solo tras la **Valoración**: Yagé, Otac, Kambó, Rapé y Yopo.
+Sustancia de tradición nativa americana que el centro administra solo tras la **Valoración**: Yagé, Otac, Kambó, Rapé y Yopo. En el sitio, Otac se muestra como «Otac (bufo)» y Yopo como «Ñuá (Yopo)».
 _Avoid_: Droga, psicodélico, planta sagrada
 
 **Yagé**:
