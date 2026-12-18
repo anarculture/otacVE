@@ -134,8 +134,8 @@ test("Medicinas es un mosaico de 5 teselas que abren WhatsApp, sin título ni te
   await expect(page.getByText("Ayahuasca")).toHaveCount(0);
 });
 
-// #8, con los tres compromisos que suma la lista del 16-dic
-test("Seguridad muestra los 6 textos de la clienta, el aviso de medicación y el 911", async ({ page }) => {
+// #8, con los tres compromisos que suma la lista del 16-dic; el aviso de medicación se quitó por decisión del dueño del proyecto (18-dic-2026)
+test("Seguridad muestra los 6 textos de la clienta y el 911, sin aviso de medicación", async ({ page }) => {
   const s = page.locator("#seguridad");
   await expect(s.getByRole("listitem")).toHaveText([
     "Ninguna medicina se administra sin valoración previa.",
@@ -145,7 +145,7 @@ test("Seguridad muestra los 6 textos de la clienta, el aviso de medicación y el
     "Respetamos fielmente el derecho al consentimiento informado.",
     "La medicina tradicional tiene efectos reales, por eso nos dedicamos a ti durante todo el proceso.",
   ]);
-  await expect(s.getByText("No suspendas ningún medicamento por tu cuenta.", { exact: true })).toBeVisible();
+  await expect(page.getByText("No suspendas ningún medicamento")).toHaveCount(0);
   await expect(page.getByText("Nuestros programas no sustituyen")).toHaveCount(0);
   await expect(s.getByRole("link", { name: "911" })).toHaveAttribute("href", "tel:911");
   await expect(page.getByText("No prometemos resultados")).toHaveCount(0);
@@ -174,8 +174,8 @@ test("Preguntas frecuentes: las 7 preguntas llevan su respuesta y abren y cierra
   }
 });
 
-// #10, con «Cada PISBI incluye:» y los tres ítems que cambia la lista del 16-dic
-test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y conserva sus fotos", async ({ page }) => {
+// #10, con «Cada PISBI incluye:» y los tres ítems que cambia la lista del 16-dic; la foto del valle se quitó por decisión del dueño del proyecto (18-dic-2026)
+test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y solo la foto de la cosecha", async ({ page }) => {
   const s = page.locator("#entorno");
   await expect(s.getByText("Cada PISBI incluye:", { exact: true })).toBeVisible();
   await expect(s.getByRole("listitem")).toHaveText([
@@ -188,7 +188,7 @@ test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y conserv
   ]);
   await expect(s.locator("strong")).toHaveText(["Estancia en cómodas habitaciones", "Todas las comidas y bebidas", "Contacto con la tierra", "Recorridos ecoculturales", "Arteterapia", "Terapias complementarias"]);
   for (const b of await s.locator("strong").all()) expect(Number(await b.evaluate((e) => getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
-  await expect(s.getByRole("img", { name: "Tres personas de espaldas miran el valle desde un sendero de montaña" })).toHaveCount(1);
+  await expect(s.getByRole("img")).toHaveCount(1);
   await expect(s.getByRole("img", { name: /Cosecha del huerto/ })).toHaveCount(1);
 });
 
