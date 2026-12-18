@@ -57,7 +57,8 @@ a:hover { text-decoration-thickness: 2px; }
 .cielo { --texto: var(--tinta); --texto-2: var(--piedra-600); --enlace: var(--arcilla-800); --detalle: var(--musgo); --linea: var(--cielo-linea); --foco: var(--tinta); background: var(--cielo); color: var(--texto); }
 
 /* relleno de los espacios que esperan una foto o un video */
-:root { --espacio: color-mix(in srgb, var(--piedra-500) 22%, transparent); }
+/* piedra-500 al 22 %, escrito literal: color-mix no existe en Safari anterior a 16.2 */
+:root { --espacio: rgb(125 128 108 / 0.22); }
 
 .marco { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; }
 .seccion { padding-block: var(--seccion); }
@@ -164,7 +165,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* textura de piedra de los bloques oscuros */
-.talla { --velo: color-mix(in srgb, var(--piedra) 62%, transparent); background: linear-gradient(var(--velo) 60%, var(--piedra)), var(--piedra) url("../assets/img/piedra-movil.webp") 50% 50% / cover; }
+/* el velo es piedra al 62 %, escrito literal: con color-mix, un navegador sin soporte dejaría el bloque sin fondo */
+.talla { --velo: rgb(38 48 31 / 0.62); background: linear-gradient(var(--velo) 60%, var(--piedra)), var(--piedra) url("../assets/img/piedra-movil.webp") 50% 50% / cover; }
 @media (min-width: 60rem) { .talla { background-image: linear-gradient(var(--velo) 60%, var(--piedra)), url("../assets/img/piedra.webp"); } }
 
 /* tesela de medicina */

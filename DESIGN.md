@@ -231,14 +231,14 @@ Verde oliva profundo, azul laguna y tres claros (crema, salvia y cielo) en bloqu
 - **Headline** (400, de 28 a 40 px, 1.15): títulos de sección. El nombre de cada tesela de medicina va en serif de 24 a 36 px, línea 1.1.
 - **Title** (400, de 20 a 24 px, 1.25): subtítulos, títulos de los pasos y de las tarjetas PISBI. El mismo tamaño, con línea 1.3, lleva el subtítulo de PISBI; las citas del carrusel van en un rango cercano, de 18 a 22 px con línea 1.45, y las preguntas de 19 a 24 px.
 - **Bajada** (400, de 19 a 24 px, 1.4): compromisos de seguridad y bajada de portada en teléfono. Desde 60rem la bajada de portada mide 23 unidades de portada, con línea 1.47.
-- **Body** (400, de 17 a 19 px, 1.6): texto corrido, con medida máxima de 62ch. Los avisos de salud van en cuerpo o más grande, en peso 600 cuando van dentro de un programa.
+- **Body** (400, de 17 a 19 px, 1.6): texto corrido, con medida máxima de 62ch. Los avisos de salud van en cuerpo o más grande.
 - **Label** (600, 17 px, 1.2): botones, sin mayúsculas forzadas. En portada y en la barra, desde 60rem, baja a 500 y escala con la unidad de portada.
 - **Nota** (400, 16 px): nota junto al botón, etiquetas de campo, créditos de artículos, ruta de navegación y pie.
 
 ### Named Rules
 **La Regla de la Cursiva.** Como máximo una palabra o frase en cursiva por titular («sentir», «derecho humano», «valoración»). Fuera de los titulares, la cursiva serif es la voz citada de una persona.
 
-**La Regla del Peso Único.** La serif va siempre en 400. El énfasis de peso (500 y 600) vive solo en la sans: botones, enlaces de acción y avisos de salud.
+**La Regla del Peso Único.** La serif va siempre en 400. El énfasis de peso (500 y 600) vive solo en la sans: botones, enlaces de acción y la frase resaltada de PISBI.
 
 **La Regla del Quiebre.** Titulares con líneas equilibradas, párrafos con quiebre cuidado, y enlaces dentro de texto siempre subrayados.
 

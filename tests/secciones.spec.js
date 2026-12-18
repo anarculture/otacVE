@@ -87,10 +87,9 @@ const PISBI = [
 ];
 
 test("Los PISBI más populares: 9 tarjetas que abren WhatsApp en otra pestaña nombrando el PISBI", async ({ page }) => {
-  await expect(page.locator("#populares").getByRole("listitem")).toHaveCount(9);
   const s = page.locator("#populares");
   const tarjetas = s.getByRole("listitem");
-  await expect(tarjetas).toHaveCount(PISBI.length);
+  await expect(tarjetas).toHaveCount(9);
   for (const [i, [nombre, texto]] of PISBI.entries()) {
     const t = tarjetas.nth(i);
     await expect(t.getByRole("heading", { level: 3 })).toHaveText(nombre);
@@ -205,6 +204,7 @@ test("Testimonios va entre quién atiende y las preguntas, con el espacio de los
   await expect(s.getByRole("heading", { level: 2 })).toHaveText("Testimonios");
   await expect(s.locator("video, iframe")).toHaveCount(0);
   await expect(s.getByRole("listitem")).toHaveCount(0);
+  await expect(s.locator(".video-espacio")).toHaveCount(3);
   for (const espacio of await s.locator(".video-espacio").all()) expect((await espacio.boundingBox()).height).toBeGreaterThan(100);
 });
 
