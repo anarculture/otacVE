@@ -46,12 +46,14 @@
 <main id="contenido">
 
 <section class="portada piedra">
-  <!-- La media es intercambiable: el video de drone (pendiente de OTAC) entra como <video autoplay muted loop playsinline poster="…"> en lugar de <picture>, sin tocar el layout. -->
-  <div class="portada-media" data-pendiente="video de drone">
+  <!-- La foto es el póster y la alternativa: el script monta el video encima solo si hay movimiento permitido y datos suficientes. Horizontal para pantallas anchas, vertical para teléfono. -->
+  <div class="portada-media">
     <picture>
       <source media="(max-width: 59.99rem) and (orientation: portrait)" srcset="assets/img/portada-movil-720.webp 720w, assets/img/portada-movil-1080.webp 1080w" sizes="150vw" type="image/webp">
       <img src="assets/img/portada-1920.webp" srcset="assets/img/portada-1280.webp 1280w, assets/img/portada-1920.webp 1920w, assets/img/portada-2560.webp 2560w" sizes="(min-aspect-ratio: 2/1) 100vw, 140vw" width="1920" height="863" alt="La casa del centro al amanecer, entre palmas y jardín" fetchpriority="high">
     </picture>
+    <video class="portada-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-horizontal="assets/video/portada" data-vertical="assets/video/portada-movil"></video>
+    <div class="bruma" aria-hidden="true"></div>
   </div>
   <h1 aria-label="No hace falta creer, solo sentir"><span style="--i:0">No</span> <span style="--i:1">hace</span> <span style="--i:2">falta</span> <span style="--i:3">creer,</span> <span style="--i:4">solo</span> <em><span style="--i:5">sentir</span></em></h1>
   <p class="bajada">Centro de sanación con programas de salud individualizados con valoración inicial, tratamiento y seguimiento</p>
@@ -127,19 +129,18 @@
 <section class="seccion piedra" id="medicinas" aria-labelledby="medicinas-titulo">
   <div class="marco">
     <h2 class="oculto" id="medicinas-titulo">Medicinas ancestrales</h2>
-    <!-- Recortes de la talla del petroglifo como imagen provisional. Foto y reseña de cada medicina pendientes de OTAC: mientras tanto cada tesela abre WhatsApp. -->
+    <!-- Recortes de la talla del petroglifo como imagen provisional. Fotos reales de Rapé y Ñuá (Yopo); las otras tres siguen con el recorte provisional. Reseña de cada medicina pendiente de OTAC: mientras tanto cada tesela abre WhatsApp. -->
     <ul class="mosaico">
       <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Yag%C3%A9" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-yage.webp" width="600" height="750" loading="lazy" alt=""><span>Yagé</span></a></li>
       <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Otac%20(bufo)" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-otac.webp" width="600" height="750" loading="lazy" alt=""><span>Otac (bufo)</span></a></li>
       <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Kamb%C3%B3" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-kambo.webp" width="600" height="750" loading="lazy" alt=""><span>Kambó</span></a></li>
-      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Rap%C3%A9" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-rape.webp" width="600" height="750" loading="lazy" alt=""><span>Rapé</span></a></li>
-      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20%C3%91u%C3%A1%20(Yopo)" target="_blank" rel="noopener" data-pendiente="foto y artículo"><img src="assets/img/medicina-yopo.webp" width="600" height="750" loading="lazy" alt=""><span>Ñuá (Yopo)</span></a></li>
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20Rap%C3%A9" target="_blank" rel="noopener" data-pendiente="artículo"><img src="assets/img/medicina-rape.webp" width="600" height="750" loading="lazy" alt=""><span>Rapé</span></a></li>
+      <li><a class="tesela" href="https://wa.me/584143257267?text=Quiero%20saber%20m%C3%A1s%20sobre%20%C3%91u%C3%A1%20(Yopo)" target="_blank" rel="noopener" data-pendiente="artículo"><img src="assets/img/medicina-yopo.webp" width="600" height="750" loading="lazy" alt=""><span>Ñuá (Yopo)</span></a></li>
     </ul>
   </div>
 </section>
 
-<!-- Imagen de fondo pendiente de OTAC. -->
-<section class="seccion crema" id="seguridad" data-pendiente="imagen de fondo">
+<section class="seccion piedra fondo-foto" id="seguridad" data-baja>
   <div class="marco">
     <h2>Lo que revisamos antes de indicar un tratamiento</h2>
     <ul class="compromisos">
@@ -155,6 +156,7 @@
 </section>
 
 <section class="seccion laguna" id="derechos" aria-labelledby="derechos-titulo">
+  <div class="petroglifos" aria-hidden="true"></div>
   <div class="marco">
     <h2 class="afirmacion" id="derechos-titulo">Es <em>derecho humano</em></h2>
     <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Normas que respaldan el derecho a la salud">
@@ -191,12 +193,19 @@
         <li><strong>Terapias complementarias</strong>: masoterapia, meditación, yoga, fisioterapia, chi kung, carta astral, baños de arcilla, limpias energéticas, círculos de palabra.</li>
       </ul>
     </div>
-    <figure class="c5"><img src="assets/img/cosecha-700.webp" srcset="assets/img/cosecha-700.webp 700w, assets/img/cosecha-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Cosecha del huerto: racimos de cambur verde, frutos y raíces en una carretilla"></figure>
+    <figure class="c5 rota" id="rota">
+      <img class="actual" src="assets/img/cosecha-700.webp" srcset="assets/img/cosecha-700.webp 700w, assets/img/cosecha-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" alt="Cosecha del huerto: racimos de cambur verde, frutos y raíces en una carretilla">
+      <img src="assets/img/entorno-habitacion-700.webp" srcset="assets/img/entorno-habitacion-700.webp 700w, assets/img/entorno-habitacion-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Habitación del centro: cama con cobija de rayas de colores bajo una ventana que da a los árboles">
+      <img src="assets/img/entorno-comida-700.webp" srcset="assets/img/entorno-comida-700.webp 700w, assets/img/entorno-comida-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Plato de comida del centro: chuleta, tostones, yuca y ensalada, sobre un fondo de hojas">
+      <img src="assets/img/entorno-paseo-700.webp" srcset="assets/img/entorno-paseo-700.webp 700w, assets/img/entorno-paseo-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Roca con petroglifos de Montalbán, vista desde arriba en un recorrido">
+      <img src="assets/img/entorno-arteterapia-700.webp" srcset="assets/img/entorno-arteterapia-700.webp 700w, assets/img/entorno-arteterapia-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Dibujo a color de un colibrí y una flor, hecho en arteterapia">
+      <img src="assets/img/entorno-terapia-700.webp" srcset="assets/img/entorno-terapia-700.webp 700w, assets/img/entorno-terapia-1100.webp 1100w" sizes="(min-width: 60rem) 30rem, 100vw" width="700" height="840" loading="lazy" alt="Persona recostada sobre una manta en el jardín del centro">
+    </figure>
   </div>
 </section>
 
-<!-- Imagen de fondo pendiente de OTAC: la sección queda solo con el nombre. -->
-<section class="seccion crema" id="equipo" data-pendiente="imagen de fondo">
+<!-- La foto de fondo es decorativa; pasa de blanco y negro a color al bajar (data-baja). Falta confirmar con OTAC que quien aparece es la persona que atiende. -->
+<section class="seccion piedra fondo-foto" id="equipo" data-baja="color">
   <div class="marco">
     <h2 class="afirmacion">Valmore Gabriel Ordosgoite Hernández</h2>
   </div>
@@ -250,8 +259,7 @@
   </div>
 </section>
 
-<!-- Foto de la piscina con el jardín pendiente de OTAC: reemplaza la textura .talla de este bloque. -->
-<section class="seccion piedra talla" id="contacto" data-pendiente="foto de la piscina con el jardín">
+<section class="seccion piedra fondo-foto" id="contacto">
   <div class="marco">
     <div class="pila">
       <h2 class="afirmacion">Empieza por una <em>valoración</em>.</h2>

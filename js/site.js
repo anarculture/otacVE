@@ -84,6 +84,60 @@ function activarLinea(linea) {
   });
 }
 
+// --p va de 0, cuando la sección asoma por abajo, a 1. Con data-baja="color" llega a 1 al subir el borde de la sección al 40 % de la pantalla
+// (la foto ya está a color antes de leerla); sin valor, a 1 cuando la sección sale por arriba, para mover la foto durante todo el cruce.
+function activarBaja(seccion) {
+  if (quieto()) return;
+  const recorrido = (r) => (seccion.dataset.baja === "color" ? innerHeight * 0.6 : innerHeight + r.height);
+  alDesplazar(() => {
+    const r = seccion.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / recorrido(r)));
+    seccion.style.setProperty("--p", p.toFixed(3));
+  });
+}
+
+// el video de la portada: horizontal o vertical según la pantalla, con webm y mp4; la foto queda debajo si no arranca
+function activarVideo(video) {
+  if (quieto() || (navigator.connection && navigator.connection.saveData)) return;
+  const vertical = matchMedia("(max-width: 59.99rem) and (orientation: portrait)");
+  const montar = () => {
+    const base = vertical.matches ? video.dataset.vertical : video.dataset.horizontal;
+    if (video.dataset.montado === base) return;
+    video.dataset.montado = base;
+    video.classList.remove("lista");
+    video.replaceChildren(...[["webm", "video/webm"], ["mp4", "video/mp4"]].map(([ext, tipo]) => Object.assign(document.createElement("source"), { src: `${base}.${ext}`, type: tipo })));
+    video.load();
+    video.play().catch(() => {});
+  };
+  video.addEventListener("playing", () => video.classList.add("lista"));
+  vertical.addEventListener("change", montar);
+  montar();
+}
+
+// El entorno: las fotos se cruzan solas; el botón de pausa es obligatorio porque pasan sin que la persona haga nada
+function activarRota(rota) {
+  const fotos = [...rota.querySelectorAll("img")];
+  let actual = 0;
+  let detenido = quieto();
+  let reloj = null;
+  const boton = Object.assign(document.createElement("button"), { type: "button", className: "rota-pausa" });
+  const mostrar = (n) => {
+    actual = (n + fotos.length) % fotos.length;
+    fotos.forEach((f, i) => { f.classList.toggle("actual", i === actual); f.setAttribute("aria-hidden", String(i !== actual)); });
+  };
+  const programar = () => {
+    clearInterval(reloj);
+    reloj = !detenido && !document.hidden ? setInterval(() => mostrar(actual + 1), 5000) : null;
+    boton.textContent = detenido ? "Reanudar fotos" : "Pausar fotos";
+  };
+  boton.addEventListener("click", () => { detenido = !detenido; programar(); });
+  rota.append(boton);
+  document.addEventListener("visibilitychange", programar);
+  if (quieto()) boton.hidden = true;
+  mostrar(0);
+  programar();
+}
+
 const INTERVALO = 9000;
 
 function activarCarrusel(carrusel) {
@@ -161,5 +215,8 @@ else {
   activarBarra();
   document.querySelectorAll(".linea").forEach(activarLinea);
   document.querySelectorAll(".carrusel").forEach(activarCarrusel);
+  document.querySelectorAll("[data-baja]").forEach(activarBaja);
+  document.querySelectorAll(".portada-video").forEach(activarVideo);
+  document.querySelectorAll(".rota").forEach(activarRota);
   document.querySelectorAll("form.formulario").forEach(activarFormulario);
 }

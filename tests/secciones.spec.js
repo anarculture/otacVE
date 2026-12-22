@@ -173,8 +173,8 @@ test("Preguntas frecuentes: las 7 preguntas llevan su respuesta y abren y cierra
   }
 });
 
-// #10, con «Cada PISBI incluye:» y los tres ítems que cambia la lista del 16-dic; la foto del valle se quitó por decisión del dueño del proyecto (18-dic-2026)
-test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y solo la foto de la cosecha", async ({ page }) => {
+// #10, con «Cada PISBI incluye:» y los tres ítems que cambia la lista del 16-dic; la foto del valle se quitó por decisión del dueño del proyecto (18-dic-2026); las fotos que rotan están en media.spec.js
+test("El entorno lleva los 6 ítems en orden, con títulos en negrita", async ({ page }) => {
   const s = page.locator("#entorno");
   await expect(s.getByText("Cada PISBI incluye:", { exact: true })).toBeVisible();
   await expect(s.getByRole("listitem")).toHaveText([
@@ -187,8 +187,6 @@ test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y solo la
   ]);
   await expect(s.locator("strong")).toHaveText(["Estancia en cómodas habitaciones", "Todas las comidas y bebidas", "Contacto con la tierra", "Recorridos ecoculturales", "Arteterapia", "Terapias complementarias"]);
   for (const b of await s.locator("strong").all()) expect(Number(await b.evaluate((e) => getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
-  await expect(s.getByRole("img")).toHaveCount(1);
-  await expect(s.getByRole("img", { name: /Cosecha del huerto/ })).toHaveCount(1);
 });
 
 // lista del 16-dic: la sección queda solo con el nombre, hasta que llegue su imagen de fondo
