@@ -106,3 +106,15 @@ test("las medicinas Rapé y Ñuá (Yopo) llevan su foto real", async ({ page }) 
   }
   await expect(page.locator("#medicinas .tesela[data-pendiente]")).toHaveCount(5);
 });
+
+// OTAC-31 aprobado por el capitán: las 9 tarjetas PISBI llevan foto libre de Pexels, con atribución a sus 9 autores
+test("las 9 tarjetas PISBI llevan su foto de Pexels y la atribución", async ({ page }) => {
+  await page.goto("/");
+  const imgs = page.locator("#populares .pisbi-imagen img");
+  await expect(imgs).toHaveCount(9);
+  for (let i = 0; i < 9; i++) {
+    await imgs.nth(i).scrollIntoViewIfNeeded();
+    await expect.poll(() => imgs.nth(i).evaluate((e) => e.complete && e.naturalWidth)).toBe(900);
+  }
+  await expect(page.locator("#populares .creditos-fotos a")).toHaveCount(9);
+});
