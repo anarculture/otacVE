@@ -212,10 +212,10 @@
   </div>
 </section>
 
-<section class="seccion cielo" id="testimonios">
+<!-- Oculta hasta que OTAC mande los videos (OTAC-29): quitar el atributo hidden de esta sección y poner un <video controls preload="none" poster="…"> dentro de cada .video-espacio. -->
+<section class="seccion cielo" id="testimonios" hidden>
   <div class="marco">
     <h2>Testimonios</h2>
-    <!-- Videos pendientes de OTAC: cada espacio .video-espacio recibe un <video controls preload="none" poster="…">. -->
     <ul class="videos" data-pendiente="videos de testimonios" aria-hidden="true">
       <li class="video-espacio"></li>
       <li class="video-espacio"></li>
@@ -274,8 +274,8 @@
         <ul class="redes">
           <li><a href="https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20en%20el%20Centro%20OTAC." target="_blank" rel="noopener"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4.2 19.8l1.1-4A8.6 8.6 0 1 1 8.4 19z"/><path d="M9 8.4c.3-.6.6-.7.9-.7h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.7.9-.7.4-1.9.5-3.6-.4-1.5-.8-2.7-2-3.5-3.5-.8-1.6-.7-2.8-.3-3.4z" fill="currentColor" stroke="none"/></svg>WhatsApp</a></li>
           <li><a href="https://www.instagram.com/centrootacve/" target="_blank" rel="noopener"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram @CentroOtacVE</a></li>
-          <!-- Enlaces de Facebook y YouTube pendientes: OTAC aún no manda las direcciones. El de YouTube entra como un <li> más con su enlace. -->
-          <li data-pendiente="dirección de Facebook">Facebook: Centro Otac Venezuela</li>
+          <!-- Ocultos hasta que OTAC mande las direcciones (OTAC-29): poner el enlace de Facebook dentro del <li>, quitarle hidden, y agregar el de YouTube como un <li> más con su enlace. -->
+          <li data-pendiente="dirección de Facebook" hidden>Facebook: Centro Otac Venezuela</li>
         </ul>
       </div>
     </div>

@@ -62,6 +62,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .marco { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; }
 .seccion { padding-block: var(--seccion); }
+[hidden] { display: none !important; }
 .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
 .pila > * + * { margin-top: var(--e4); }
 .pila > p + h3 { margin-top: var(--e6); }
