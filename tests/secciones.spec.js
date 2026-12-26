@@ -6,9 +6,9 @@ const VALORACION = "https://wa.me/584143257267?text=Hola%2C%20quiero%20solicitar
 
 test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
-// #14 y #10: el orden de la spec, leído por los títulos de cada sección; la lista del 16-dic cambia tres títulos y suma Testimonios
+// #14 y #10: el orden de la spec, leído por los títulos de cada sección; la lista del 16-dic cambia tres títulos; Testimonios existe pero va oculta, ver su test
 test("las secciones siguen el orden de la spec", async ({ page }) => {
-  await expect(page.locator("main h2")).toHaveText([
+  await expect(page.locator("main h2:visible")).toHaveText([
     "Centro de Sanación y Rehabilitación Holística",
     "Cómo iniciar",
     "PISBI",
@@ -18,7 +18,6 @@ test("las secciones siguen el orden de la spec", async ({ page }) => {
     "Es derecho humano",
     "El entorno también forma parte del programa.",
     "Valmore Gabriel Ordosgoite Hernández",
-    "Testimonios",
     "Preguntas frecuentes",
     "Forma parte del equipo",
     "Empieza por una valoración.",
@@ -173,8 +172,8 @@ test("Preguntas frecuentes: las 7 preguntas llevan su respuesta y abren y cierra
   }
 });
 
-// #10, con «Cada PISBI incluye:» y los tres ítems que cambia la lista del 16-dic; la foto del valle se quitó por decisión del dueño del proyecto (18-dic-2026)
-test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y solo la foto de la cosecha", async ({ page }) => {
+// #10, con «Cada PISBI incluye:» y los tres ítems que cambia la lista del 16-dic; la foto del valle se quitó por decisión del dueño del proyecto (18-dic-2026); las fotos que rotan están en media.spec.js
+test("El entorno lleva los 6 ítems en orden, con títulos en negrita", async ({ page }) => {
   const s = page.locator("#entorno");
   await expect(s.getByText("Cada PISBI incluye:", { exact: true })).toBeVisible();
   await expect(s.getByRole("listitem")).toHaveText([
@@ -187,8 +186,6 @@ test("El entorno lleva los 6 ítems en orden, con títulos en negrita, y solo la
   ]);
   await expect(s.locator("strong")).toHaveText(["Estancia en cómodas habitaciones", "Todas las comidas y bebidas", "Contacto con la tierra", "Recorridos ecoculturales", "Arteterapia", "Terapias complementarias"]);
   for (const b of await s.locator("strong").all()) expect(Number(await b.evaluate((e) => getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
-  await expect(s.getByRole("img")).toHaveCount(1);
-  await expect(s.getByRole("img", { name: /Cosecha del huerto/ })).toHaveCount(1);
 });
 
 // lista del 16-dic: la sección queda solo con el nombre, hasta que llegue su imagen de fondo
@@ -198,14 +195,11 @@ test("Quién atiende lleva solo el nombre completo", async ({ page }) => {
   await expect(s.locator("p")).toHaveCount(0);
 });
 
-// lista del 16-dic: sección nueva, con el espacio de los videos reservado y sin nada que un lector de pantalla anuncie
-test("Testimonios va entre quién atiende y las preguntas, con el espacio de los videos reservado", async ({ page }) => {
+// decisión de publicar sin el material de OTAC: Testimonios no se muestra mientras no haya videos, para no dejar tres cajas vacías
+test("Testimonios queda oculta mientras OTAC no mande los videos", async ({ page }) => {
   const s = page.locator("#testimonios");
-  await expect(s.getByRole("heading", { level: 2 })).toHaveText("Testimonios");
+  await expect(s).toBeHidden();
   await expect(s.locator("video, iframe")).toHaveCount(0);
-  await expect(s.getByRole("listitem")).toHaveCount(0);
-  await expect(s.locator(".video-espacio")).toHaveCount(3);
-  for (const espacio of await s.locator(".video-espacio").all()) expect((await espacio.boundingBox()).height).toBeGreaterThan(100);
 });
 
 // #11, con los textos de la lista del 16-dic
@@ -242,5 +236,6 @@ test("el cierre lleva el texto nuevo, la dirección nueva, teléfonos, correo e 
     await expect(red.locator("svg")).toHaveCount(1);
     expect((await red.boundingBox()).height).toBeGreaterThanOrEqual(44);
   }
-  await expect(s.getByText("Facebook: Centro Otac Venezuela")).toBeVisible();
+  // sin dirección de Facebook de OTAC no se muestra una red que no lleva a ningún lado
+  await expect(s.getByText("Facebook: Centro Otac Venezuela")).toBeHidden();
 });

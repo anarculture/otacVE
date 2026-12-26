@@ -62,6 +62,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .marco { width: min(100% - 2 * var(--margen), var(--ancho)); margin-inline: auto; }
 .seccion { padding-block: var(--seccion); }
+[hidden] { display: none !important; }
 .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
 .pila > * + * { margin-top: var(--e4); }
 .pila > p + h3 { margin-top: var(--e6); }
@@ -111,6 +112,12 @@ a:hover { text-decoration-thickness: 2px; }
 .portada-media, .portada-media > *, .portada-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portada-media { z-index: -2; }
 .portada-media img, .portada-media video { object-fit: cover; object-position: 40% 62%; color: transparent; }
+/* el video entra con un fundido sobre la foto cuando ya está reproduciendo; sin él (movimiento reducido, datos limitados, sin script) queda la foto */
+.portada-video { opacity: 0; transition: opacity 1.4s var(--curva); }
+.portada-video.lista { opacity: 1; }
+.portada-video { object-position: 50% 50%; }
+/* bruma suave: dos manchas de crema desenfocadas que derivan despacio entre el video y el velo */
+.bruma { pointer-events: none; background: radial-gradient(55% 40% at 22% 72%, rgb(245 241 229 / 0.3), transparent 70%), radial-gradient(50% 36% at 80% 38%, rgb(245 241 229 / 0.22), transparent 70%); filter: blur(28px); }
 /* velo más denso arriba, bajo la barra transparente, y abajo */
 .portada::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(10 10 9 / 0.72), rgb(10 10 9 / 0.52) 30%, rgb(10 10 9 / 0.52) 70%, rgb(10 10 9 / 0.66)); }
 .portada h1, .bajada { text-shadow: 0 1px 8px rgb(10 10 9 / 0.75); }
@@ -149,6 +156,9 @@ a:hover { text-decoration-thickness: 2px; }
 .pisbi { position: relative; display: flex; flex-direction: column; gap: var(--e2); padding: 0 var(--e4) var(--e5); border-radius: var(--radio-tarjeta); background: var(--crema); transition: background-color 0.2s var(--curva); }
 .pisbi:hover { background: var(--crema-50); }
 .pisbi-imagen { display: block; aspect-ratio: 3 / 2; margin: 0 calc(-1 * var(--e4)) var(--e2); border-radius: var(--radio-tarjeta) var(--radio-tarjeta) 0 0; background: var(--espacio); }
+.pisbi-imagen { overflow: hidden; }
+.pisbi-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.creditos-fotos { margin-top: var(--e5); font-size: 1rem; color: var(--texto-2); }
 .pisbi h3 a { color: inherit; text-decoration: none; }
 .pisbi h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radio-tarjeta); }
 .pisbi:hover h3 a { text-decoration: underline; }
@@ -164,10 +174,23 @@ a:hover { text-decoration-thickness: 2px; }
   .pisbi .nota-boton { padding-top: var(--e1); }
 }
 
-/* textura de piedra de los bloques oscuros */
-/* el velo es piedra al 62 %, escrito literal: con color-mix, un navegador sin soporte dejaría el bloque sin fondo */
-.talla { --velo: rgb(38 48 31 / 0.62); background: linear-gradient(var(--velo) 60%, var(--piedra)), var(--piedra) url("../assets/img/piedra-movil.webp") 50% 50% / cover; }
-@media (min-width: 60rem) { .talla { background-image: linear-gradient(var(--velo) 60%, var(--piedra)), url("../assets/img/piedra.webp"); } }
+/* bloques con foto de fondo: la foto va en una capa propia (::before) y el velo en otra (::after), para que solo la foto se mueva con el scroll.
+   --p (0 a 1) lo pone el script según dónde está la sección en la pantalla; sin él, la foto queda quieta y en color. */
+.fondo-foto { position: relative; isolation: isolate; overflow: hidden; --linea: rgb(197 200 178 / 0.35); }
+.fondo-foto::before, .fondo-foto::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.fondo-foto::before { background: var(--piedra) var(--fondo-movil) 50% 50% / cover no-repeat; transform: translateY(calc((0.5 - var(--p, 0.5)) * 5rem)) scale(1.14); will-change: transform; }
+/* el velo es piedra sobre la foto, escrito literal: con color-mix, un navegador sin soporte dejaría el bloque sin fondo; hacia abajo se funde con la piedra del bloque que sigue */
+.fondo-foto::after { background: linear-gradient(rgb(38 48 31 / 0.78), rgb(38 48 31 / 0.7) 55%, var(--piedra)); }
+@media (min-width: 60rem) { .fondo-foto::before { background-image: var(--fondo); } }
+#contacto { --fondo-movil: url("../assets/img/contacto-movil.webp"); --fondo: url("../assets/img/contacto-1920.webp"); }
+#seguridad { --fondo-movil: url("../assets/img/seguridad-movil.webp"); --fondo: url("../assets/img/seguridad-1920.webp"); }
+/* quién atiende: blanco y negro al entrar a la pantalla, color a media pantalla */
+#equipo { --fondo-movil: url("../assets/img/quien-movil.webp"); --fondo: url("../assets/img/quien-1920.webp"); display: grid; align-content: end; min-height: clamp(28rem, 80svh, 46rem); }
+#equipo::before { filter: grayscale(calc(1 - var(--p, 1))); transform: scale(1.04); background-position: 50% 30%; }
+#equipo::after { background: linear-gradient(rgb(38 48 31 / 0.15), rgb(38 48 31 / 0.55) 55%, rgb(38 48 31 / 0.82)); }
+#equipo h2 { text-shadow: 0 1px 8px rgb(10 10 9 / 0.75); }
+#contacto::before, #contacto::after { transform: none; }
+#seguridad .emergencia { border-color: var(--piedra-300); }
 
 /* tesela de medicina */
 .mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3); }
@@ -189,6 +212,18 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* el entorno */
 .entorno-lista > li { padding-block: var(--e4); border-top: 1px solid var(--linea); }
+/* seis fotos que rotan: sin script se ve solo la primera (.actual en el HTML) */
+.rota { position: relative; aspect-ratio: 5 / 6; overflow: hidden; background: var(--piedra-300); }
+.rota img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--curva); }
+.rota img.actual { opacity: 1; }
+.rota-pausa { position: absolute; right: var(--e3); bottom: var(--e3); min-height: 2.75rem; padding: 0 var(--e4); border: 2px solid var(--crema-50); border-radius: var(--radio); background: rgb(10 10 9 / 0.6); color: var(--crema-50); font: 500 1rem/1 var(--sans); cursor: pointer; }
+.rota-pausa:hover { background: rgb(10 10 9 / 0.8); }
+.rota-pausa:focus-visible { outline: 3px solid var(--crema-50); outline-offset: 2px; }
+
+/* derecho humano: petroglifos calcados de Montalbán, como trazo claro sobre el fondo plano */
+#derechos { position: relative; isolation: isolate; overflow: hidden; }
+.petroglifos { position: absolute; inset: var(--e7) auto var(--e7) var(--margen); z-index: -1; width: min(14rem, 45vw); background: var(--laguna-300); opacity: 0.12; -webkit-mask: url("../assets/img/petroglifos.svg") 0 0 / contain no-repeat; mask: url("../assets/img/petroglifos.svg") 0 0 / contain no-repeat; }
+@media (min-width: 60rem) { .petroglifos { inset-block: calc(var(--e8) + 5rem) var(--e8); left: max(var(--margen), (100vw - var(--ancho)) / 2); width: calc((100% - var(--e6)) / 3 - var(--e6)); max-width: 20rem; opacity: 0.22; } }
 
 /* derecho humano: sin JavaScript las citas van una debajo de otra; con él, en carrusel */
 .carrusel { margin-top: var(--e7); }
@@ -307,6 +342,8 @@ a:hover { text-decoration-thickness: 2px; }
   @keyframes penumbra { from { opacity: 0; } }
   @keyframes sube { from { opacity: 0; transform: translateY(0.35em); } }
   .portada-media { animation: penumbra 0.9s var(--curva) both; }
+  @keyframes bruma { from { transform: translate3d(-4%, 1%, 0) scale(1.05); } to { transform: translate3d(4%, -2%, 0) scale(1.15); } }
+  .bruma { animation: bruma 24s ease-in-out infinite alternate; }
   .portada h1 span { animation: sube 0.7s var(--curva) calc(200ms + var(--i) * 80ms) both; }
   .portada .bajada { animation: sube 0.6s var(--curva) 0.7s both; }
   .portada .acciones { animation: sube 0.6s var(--curva) 0.8s both; }
@@ -314,5 +351,6 @@ a:hover { text-decoration-thickness: 2px; }
 /* sin soporte de popover el menú quedaría abierto tapando el titular */
 @supports not selector(:popover-open) { @media (max-width: 59.99rem) { .menu, .abrir { display: none; } } }
 @media (prefers-reduced-motion: reduce) {
+  .portada-video { display: none; }
   *, *::before, *::after { transition: none !important; }
 }

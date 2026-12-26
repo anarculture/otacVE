@@ -156,7 +156,7 @@ components:
 
 **Creative North Star: "La piedra tallada de Montalbán"**
 
-El sitio se apoya en el petroglifo: el territorio y su antigüedad van antes que el descanso. La portada es la casa de la posada al amanecer bajo un velo de tinta; la piedra con musgo, un verde oliva profundo, es el suelo de los bloques oscuros, junto a un azul laguna poco saturado, y la talla vuelve como textura del cierre y en las teselas de medicinas. Sobre ella, y entre bloque y bloque, hay páginas de crema cálido, salvia y cielo para leer sin prisa. El tono es sereno, cálido y fresco: invita a la calma sin perder seriedad.
+El sitio se apoya en el petroglifo: el territorio y su antigüedad van antes que el descanso. La portada es la casa de la posada al amanecer bajo un velo de tinta; la piedra con musgo, un verde oliva profundo, es el suelo de los bloques oscuros, junto a un azul laguna poco saturado, y la talla vuelve en las teselas de medicinas sin foto propia y en los petroglifos de «Es derecho humano». Sobre ella, y entre bloque y bloque, hay páginas de crema cálido, salvia y cielo para leer sin prisa. El tono es sereno, cálido y fresco: invita a la calma sin perder seriedad.
 
 La voz la lleva una serif de alto contraste a un solo peso, con una palabra o frase en cursiva en los titulares mayores; todo lo demás es una sans callada. La jerarquía sale del tamaño, del suelo y del espacio, casi nunca del adorno: líneas de 1 px, esquinas de 4 px, sin sombras en las superficies. El color de acción es uno solo.
 
@@ -167,7 +167,7 @@ El momento distintivo es la entrada y su desplazamiento: la foto sale de la penu
 - Serif de peso 400 para titulares, sans para el resto; dos familias, ninguna más.
 - Una arcilla, reservada a lo que se puede presionar o seguir.
 - Musgo para detalles que no son acción: números y trazo de la línea de tiempo, confirmaciones.
-- Fotografía propia a sangre y textura de piedra velada.
+- Fotografía propia a sangre, y fotos de fondo veladas con piedra.
 - Separación con líneas de 1 px y espacio amplio; las superficies redondeadas son las tarjetas de los PISBI más populares, los dos paneles de Forma parte del equipo y los espacios de video de Testimonios.
 
 ## Colors
@@ -246,9 +246,9 @@ Verde oliva profundo, azul laguna y tres claros (crema, salvia y cielo) en bloqu
 
 Marco central de 74rem como máximo, con margen lateral fluido (de 20 a 48 px). Las secciones respiran con un relleno vertical de 64 a 128 px. Un solo quiebre estructural, en 60rem: por debajo, una columna; por encima, doce columnas con 2rem de separación.
 
-La composición base es asimétrica: título en 4 columnas, contenido en 8. El título queda fijo mientras pasa el contenido en las secciones largas (PISBI, preguntas). Seguridad varía la composición: título a todo el ancho y compromisos en dos columnas. Forma parte del equipo lleva dos paneles iguales, uno salvia y uno cielo. Quién atiende es solo el nombre, con tamaño de afirmación, a la espera de su imagen de fondo. Las variantes son texto 5 y foto 7 a sangre, texto 7 y foto 5, filas 4 y 8, y bloques piedra con el contenido corrido un tercio a la derecha. Contacto usa tres columnas de 5, 4 y 3 partes. Los formularios no pasan de 30rem.
+La composición base es asimétrica: título en 4 columnas, contenido en 8. El título queda fijo mientras pasa el contenido en las secciones largas (PISBI, preguntas). Seguridad varía la composición: título a todo el ancho y compromisos en dos columnas. Forma parte del equipo lleva dos paneles iguales, uno salvia y uno cielo. Quién atiende es el nombre, con tamaño de afirmación, sobre una foto de fondo que pasa de blanco y negro a color al bajar. Las variantes son texto 5 y foto 7 a sangre, texto 7 y foto 5, filas 4 y 8, y bloques piedra con el contenido corrido un tercio a la derecha. Contacto usa tres columnas de 5, 4 y 3 partes. Los formularios no pasan de 30rem.
 
-La portada ocupa la pantalla completa (100svh) en todo ancho, con titular, bajada y dos botones centrados en el medio. Desde 60rem se mide con una unidad propia: un píxel de una lámina de 1376 px, que crece con la ventana hasta 1600 px. De esa unidad salen el alto de la barra (75.5), el titular (75.5) y los botones (252 de ancho mínimo). En teléfono en vertical la foto usa un recorte propio, centrado en la casa. La media es intercambiable: un video (`autoplay muted loop playsinline`, con póster) entra en lugar de la foto y cubre igual.
+La portada ocupa la pantalla completa (100svh) en todo ancho, con titular, bajada y dos botones centrados en el medio. Desde 60rem se mide con una unidad propia: un píxel de una lámina de 1376 px, que crece con la ventana hasta 1600 px. De esa unidad salen el alto de la barra (75.5), el titular (75.5) y los botones (252 de ancho mínimo). En teléfono en vertical la foto usa un recorte propio, centrado en la casa. Sobre la foto (que es el póster y la alternativa) entra un video de dron sin sonido y en bucle: horizontal en pantallas anchas, vertical en teléfono. No se monta con movimiento reducido ni con ahorro de datos. Encima va una bruma suave, dos manchas de crema desenfocadas que derivan despacio.
 
 Cómo iniciar es una línea de tiempo: en teléfono, cuatro pasos en columna con el trazo vertical; desde 60rem, en fila de cuatro con el trazo horizontal. Los PISBI más populares son nueve tarjetas en una rejilla de tres columnas; por debajo de 40rem cada tarjeta pone su imagen a la izquierda, en un cuadrado de 4.5rem. Medicinas es un mosaico sin título visible: dos columnas con la quinta tesela a lo ancho en teléfono, cinco columnas desde 60rem.
 
@@ -271,7 +271,7 @@ Esquina mínima de 4 px en botones, campos, avisos y foco. Las tarjetas PISBI, l
 
 Las líneas separan: 1 px del color de línea del suelo, encima de cada componente de PISBI, compromiso o pregunta. Los bordes de 2 px encierran lo que se puede presionar o llenar (botón secundario, campo) y los avisos que no deben pasarse por alto (emergencia, confirmación de envío).
 
-**Textura de piedra.** El cierre (Contacto) lleva la talla como fondo, bajo un velo de piedra al 62 % que desde el 60 % del alto se funde hasta la piedra plana, para unirse con lo que sigue. En teléfono usa un recorte más ligero.
+**Bloques con foto de fondo.** Seguridad, Quién atiende y Contacto llevan una foto bajo un velo de piedra (78 % arriba, 70 % al centro, y piedra plana abajo para unirse con lo que sigue); en teléfono usan un recorte vertical. Al bajar, la foto de Seguridad se desplaza suavemente y la de Quién atiende pasa de blanco y negro a color. Con movimiento reducido quedan quietas y en color. «Es derecho humano» lleva petroglifos de Montalbán calcados en SVG, como trazo claro al 22 % sobre el laguna plano.
 
 ## Components
 
