@@ -1,0 +1,30 @@
+name: Publicar en GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+# sin cancelar: un despliegue a medias deja el sitio en el estado anterior sin avisar
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publicar:
+    # un workflow_dispatch desde otra rama publicaría cambios sin aprobar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh publicar.sh
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: publico
+      - id: despliegue
+        uses: actions/deploy-pages@v5
